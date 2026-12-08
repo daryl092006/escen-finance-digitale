@@ -39,16 +39,16 @@ export default function FinanceDigitale() {
             <span>mois, 100 % en ligne</span>
           </div>
           <div>
+            <b>3</b>
+            <span>séances de cours par semaine</span>
+          </div>
+          <div>
+            <b>1</b>
+            <span>séminaire tous les 02 mois</span>
+          </div>
+          <div>
             <b>+20</b>
             <span>experts internationaux certifiés</span>
-          </div>
-          <div>
-            <b>27</b>
-            <span>unités et séminaires</span>
-          </div>
-          <div>
-            <b>120</b>
-            <span>crédits</span>
           </div>
         </div>
       </div>

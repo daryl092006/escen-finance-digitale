@@ -13,6 +13,7 @@ const contact = [
   ["Nom et prénom", "text", "name"],
   ["Email", "email", "email"],
 ];
+const masterclassContact = [["Prénom", "text", "given-name"], ["Nom", "text", "family-name"], contact[1]];
 const parcours = [
   ["Pays de résidence", "text", "country-name"],
   ["Domaine d’études passées", "text"],
@@ -25,10 +26,11 @@ export default function AdmissionForm({ masterclass = false }) {
   const [answers, setAnswers] = useState({});
   const [country, setCountry] = useState("TG");
   const phoneId = masterclass ? "masterclass-phone" : "admission-phone";
-  const [draft, setDraft] = useState("");
-  const fields = step === 1 ? contact : parcours;
+  const [error, setError] = useState("");
+  const [registration, setRegistration] = useState("idle");
+  const fields = masterclass ? masterclassContact : step === 1 ? contact : parcours;
 
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault();
     const phone = parsePhoneNumberFromString(answers[phoneLabel] || "");
     if (step === 1 && !phone?.isPossible()) {
@@ -42,19 +44,49 @@ export default function AdmissionForm({ masterclass = false }) {
       setStep(2);
       return;
     }
-    const subject = masterclass
-      ? "Inscription à la masterclass PI-SPI du 19 décembre 2026 à 09 h GMT"
-      : "Candidature Executive Master Finance Digitale";
-    const body = Object.entries(answers)
-      .map(([label, value]) => label + " : " + (label === phoneLabel ? phone.formatInternational() : value.trim()))
-      .join("\n");
-    const url =
-      "mailto:admission@escen.university?subject=" +
-      encodeURIComponent(subject) +
-      "&body=" +
-      encodeURIComponent(body);
-    setDraft(url);
-    window.location.href = url;
+    if (masterclass) {
+      if (registration === "sending") return;
+      setRegistration("sending");
+      try {
+        const response = await fetch((process.env.NEXT_PUBLIC_BASE_PATH || "") + "/api/masterclass", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            firstName: answers.Prénom.trim(), lastName: answers.Nom.trim(),
+            email: answers.Email.trim(), phone: phone.number
+          })
+        });
+        const confirmed = response.ok && (await response.json()).registered === true;
+        setRegistration(confirmed ? "confirmed" : "error");
+      } catch {
+        setRegistration("error");
+      }
+      return;
+    }
+    const files = ["cv", "diplome"].map(name => event.currentTarget.elements.namedItem(name).files[0]);
+    if (files.reduce((size, file) => size + file.size, 0) > 2900000) {
+      setError("Les deux PDF doivent peser moins de 2,9 Mo au total.");
+      return;
+    }
+    setError("");
+    setRegistration("sending");
+    try {
+      const documents = await Promise.all(files.map(file => new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(",")[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      })));
+      const response = await fetch((process.env.NEXT_PUBLIC_BASE_PATH || "") + "/api/eligibilite", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ answers, documents })
+      });
+      if (!response.ok || !(await response.json()).sent) throw new Error();
+      setRegistration("confirmed");
+    } catch {
+      setError("Votre dossier n’a pas pu être transmis. Réessayez ou contactez admission@escen.university.");
+      setRegistration("idle");
+    }
   }
 
   return (
@@ -62,18 +94,8 @@ export default function AdmissionForm({ masterclass = false }) {
       <h3>
         {masterclass ? "Réserver ma place" : "Vérifiez votre éligibilité"}
       </h3>
-      {draft ? (
-        <div role="status">
-          <p>
-            Envoyez le message depuis votre messagerie pour transmettre votre
-            demande à l’admission.
-            {!masterclass && " Vous pouvez y joindre votre CV."}
-          </p>
-          <a href={draft}>Ouvrir le brouillon</a>
-          <button type="button" className="back" onClick={() => setDraft("")}>
-            Modifier mes informations
-          </button>
-        </div>
+      {registration === "confirmed" ? (
+        <p role="status">{masterclass ? "Votre inscription à la masterclass est enregistrée dans Teams." : "Votre dossier a été transmis au service des admissions."}</p>
       ) : (
         <>
           {!masterclass && (
@@ -137,17 +159,19 @@ export default function AdmissionForm({ masterclass = false }) {
                   <option key={d}>{d}</option>
                 ))}
               </datalist>
-              <p className="note">
-                Vous pourrez joindre votre CV au courriel de candidature.
-              </p>
+              <label>CV (PDF)<input required type="file" name="cv" accept="application/pdf,.pdf" /></label>
+              <label>Copie du dernier diplôme obtenu (PDF)<input required type="file" name="diplome" accept="application/pdf,.pdf" /></label>
+              <p className="note">2,9 Mo maximum pour les deux documents réunis.</p>
             </>
           )}
-          <button className="btn" type="submit">
+          {error && <p role="alert">{error}</p>}
+          {registration === "error" && <p role="alert">L’inscription n’a pas pu être confirmée. Réessayez dans un instant.</p>}
+          <button className="btn" type="submit" disabled={registration === "sending"}>
             {masterclass
-              ? "Je m’inscris à la masterclass"
+              ? (registration === "sending" ? "Inscription en cours…" : "Je m’inscris à la masterclass")
               : step === 1
                 ? "Continuer"
-                : "Préparer ma candidature"}
+                : (registration === "sending" ? "Envoi en cours…" : "Envoyer ma demande d’éligibilité")}
           </button>
           {step === 2 && (
             <button className="back" type="button" onClick={() => setStep(1)}>

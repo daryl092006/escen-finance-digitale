@@ -1,4 +1,5 @@
 :root {
+  --font-family: Avenir, "Avenir Next", system-ui, sans-serif;
   --bg: #fff;
   color-scheme: light;
   --bg2: #fff;
@@ -29,26 +30,27 @@ body {
   background: var(--bg);
   color: var(--txt);
   font:
-    400 17px/1.6 "Open Sans",
-    system-ui,
-    sans-serif;
+    400 17px/1.6 var(--font-family);
+}
+button, input, select, textarea {
+  font-family: inherit;
 }
 h1,
 h2,
 h3 {
-  font-family: Montserrat, system-ui, sans-serif;
+  font-family: var(--font-family);
   color: var(--ink);
   margin: 0 0 0.5em;
   line-height: 1.1;
 }
 h1 {
   font-size: clamp(2.3rem, 5.6vw, 4rem);
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.02em;
 }
 h2 {
   font-size: clamp(1.8rem, 4vw, 2.7rem);
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.01em;
 }
 h3 {
@@ -82,8 +84,7 @@ section {
 }
 .top a {
   font:
-    500 0.9rem Montserrat,
-    sans-serif;
+    500 0.9rem var(--font-family);
   color: var(--ink);
   text-decoration: none;
 }
@@ -94,8 +95,7 @@ section {
   background: var(--ink);
   color: var(--bg2);
   font:
-    500 0.8rem Montserrat,
-    sans-serif;
+    500 0.8rem var(--font-family);
   padding: 8px 16px;
   border-radius: 99px;
   margin-bottom: 22px;
@@ -129,14 +129,13 @@ section {
   flex-wrap: wrap;
   gap: 10px 22px;
   font:
-    500 0.95rem Montserrat,
-    sans-serif;
+    500 0.95rem var(--font-family);
   color: var(--ink);
 }
 .ticks li::before {
   content: "✓ ";
   color: var(--cy);
-  font-weight: 600;
+  font-weight: 500;
 }
 .card {
   background: var(--card);
@@ -178,8 +177,7 @@ section {
 label {
   display: block;
   font:
-    500 0.82rem Montserrat,
-    sans-serif;
+    500 0.82rem var(--font-family);
   color: var(--ink);
   margin: 14px 0 5px;
 }
@@ -188,7 +186,7 @@ label {
   border-radius: 10px;
   background: var(--bg2);
   padding-inline: 10px;
-  font: 500 0.82rem Montserrat, sans-serif;
+  font: 500 0.82rem var(--font-family);
 }
 .contact-phone .PhoneInputCountry {
   padding-right: 10px;
@@ -209,6 +207,7 @@ input {
   background: var(--bg2);
   color: var(--ink);
   font: inherit;
+  font-size: 1rem;
 }
 input[type="file"] {
   padding: 10px;
@@ -230,8 +229,7 @@ summary:focus-visible {
   background: var(--cy);
   color: var(--on-cy);
   font:
-    600 1.05rem Montserrat,
-    sans-serif;
+    500 1.05rem var(--font-family);
   cursor: pointer;
   text-align: center;
   text-decoration: none;
@@ -244,7 +242,7 @@ summary:focus-visible {
   background: none;
   border: 0;
   color: var(--txt);
-  font: 600 0.85rem "Open Sans";
+  font: 500 0.85rem var(--font-family);
   margin-top: 10px;
   cursor: pointer;
   text-decoration: underline;
@@ -262,8 +260,7 @@ summary:focus-visible {
 .ok b {
   display: block;
   font:
-    600 1.3rem Montserrat,
-    sans-serif;
+    500 1.3rem var(--font-family);
   color: var(--ink);
   margin-bottom: 8px;
 }
@@ -281,8 +278,7 @@ summary:focus-visible {
 .fg b {
   display: block;
   font:
-    600 clamp(2rem, 4vw, 3rem) Montserrat,
-    sans-serif;
+    500 clamp(2rem, 4vw, 3rem) var(--font-family);
   color: #5fdcf3;
   line-height: 1;
 }
@@ -292,8 +288,7 @@ summary:focus-visible {
 }
 .eyebrow {
   font:
-    500 0.8rem Montserrat,
-    sans-serif;
+    500 0.8rem var(--font-family);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--cy);
@@ -333,7 +328,7 @@ summary:focus-visible {
   border-radius: 50%;
   background: var(--cy);
   color: var(--on-cy);
-  font-weight: 600;
+  font-weight: 500;
   display: grid;
   place-items: center;
   font-size: 0.9rem;
@@ -363,8 +358,7 @@ summary:focus-visible {
 }
 .out em {
   font:
-    600 3rem Montserrat,
-    sans-serif;
+    500 3rem var(--font-family);
   color: var(--cy);
   font-style: normal;
   line-height: 1;
@@ -427,8 +421,7 @@ summary:focus-visible {
 .steps div::before {
   content: "0" counter(s);
   font:
-    600 1rem Montserrat,
-    sans-serif;
+    500 1rem var(--font-family);
   color: var(--cy);
   display: block;
   margin-bottom: 6px;
@@ -451,8 +444,7 @@ summary:focus-visible {
 }
 .price b {
   font:
-    600 clamp(2rem, 4.5vw, 3rem) Montserrat,
-    sans-serif;
+    500 clamp(2rem, 4.5vw, 3rem) var(--font-family);
   color: var(--ink);
   display: block;
   line-height: 1;
@@ -495,8 +487,7 @@ summary {
   cursor: pointer;
   padding: 20px 0;
   font:
-    500 1.05rem Montserrat,
-    sans-serif;
+    500 1.05rem var(--font-family);
   color: var(--ink);
   list-style: none;
   display: flex;
@@ -553,7 +544,7 @@ footer {
   gap: 32px;
 }
 .footer-grid > a { justify-self: start; }
-.footer-logo { display: block; width: 220px; max-width: 100%; height: auto; }
+.footer-logo { filter: brightness(0) invert(1); display: block; width: 220px; max-width: 100%; height: auto; }
 footer h2 { font-size: 1rem; color: white; margin-bottom: 12px; }
 footer p { margin: 0; }
 footer address { display: grid; gap: 4px; justify-items: start; font-style: normal; }
@@ -634,9 +625,8 @@ footer a:hover { color: white; }
   .two img {
     max-height: 360px;
   }
-  .top a {
-    display: none;
-  }
+  .top { gap: 12px; }
+  .top a { white-space: nowrap; }
   .sticky {
     display: block;
     position: fixed;
@@ -661,3 +651,41 @@ footer a:hover { color: white; }
 }
 
 .facts .program-heading { color: white; font-size: 1.4rem; margin-bottom: 24px; }
+
+@media (min-width: 601px) and (max-width: 860px) {
+  .hg { max-width: 720px; }
+  .out { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .out div:nth-child(odd) { border-inline-end: 1px solid var(--line) !important; }
+  .out div:nth-last-child(2) { border-bottom: 0 !important; }
+}
+
+@media (max-width: 600px) {
+  .w { padding-inline: clamp(16px, 5vw, 24px); }
+  .top { padding-block: 12px; }
+  .logo img { width: clamp(118px, 36vw, 170px); }
+  .top a { display: inline-flex; align-items: center; min-height: 44px; }
+  section, .fin { padding-block: 40px; }
+  .hero { padding-block: 12px 36px; }
+  h1 { font-size: clamp(1.95rem, 7.8vw, 2.65rem); }
+  .hero p.lead { font-size: 1.05rem; margin-bottom: 16px; }
+  .pill { margin-bottom: 14px; }
+  .ticks { display: grid; gap: 6px; }
+  .hg { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .card, .out div, .price { padding: clamp(16px, 5vw, 24px); }
+  .card { border-radius: 16px; }
+  .two img { max-height: 240px; }
+  .tl, .steps { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .tl div { padding: 0 0 0 30px; }
+  .tl div::before { top: 0; }
+  .price { gap: 16px; }
+  .price .btn { width: 100%; }
+}
+
+.w.eligibility { max-width: 44rem; padding-block: clamp(24px, 5vw, 64px); }
+.eligibility > a { color: var(--ink); }
+.eligibility h1 { margin-block: 24px; }
+.eligibility .card { position: static; }
+
+h1, h2, .btn, .back, .fg b, .price b, .out em, .steps div::before {
+  -webkit-text-stroke: 0.012em currentColor;
+}

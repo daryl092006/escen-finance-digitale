@@ -1,3 +1,4 @@
+import Link from "next/link";
 import AdmissionForm from "../components/AdmissionForm";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -7,7 +8,7 @@ export default function FinanceDigitale() {
     <>
       <header className="w top">
         <div className="logo">
-          <img src={basePath + "/logo-escen.png"} alt="ESCEN – École supérieure de commerce et d’économie numérique" width="3035" height="602" />
+          <img src={basePath + "/escen-executive-education.png"} alt="ESCEN Executive Education" width="3704" height="1436" />
         </div>
         <a href="tel:+22898012727">+228 98 01 27 27</a>
       </header>
@@ -18,7 +19,7 @@ export default function FinanceDigitale() {
             <div className="pill">
               <i></i>Masterclass gratuite · ESCEN
             </div>
-            <h1><mark>PI-SPI</mark> : Quelles opportunités pour les banques, fintechs et entreprises ?</h1>
+            <h1><mark>PI-SPI</mark> : Qu’est-ce qui change dans le paysage des transactions financières ?</h1>
             <p className="lead">L’ESCEN vous invite à une masterclass en ligne dans le cadre de son Executive Master en Finance Digitale.</p>
             <ul className="ticks">
               <li><time dateTime="2026-12-19T09:00:00Z">19 décembre 2026 · 09 h GMT</time></li>
@@ -194,9 +195,7 @@ export default function FinanceDigitale() {
                 maximum
               </span>
             </div>
-            <a className="btn" href="#masterclass">
-              M’inscrire à la masterclass
-            </a>
+            <Link id="eligibilite" className="btn" href="/eligibilite">Vérifier mon éligibilité</Link>
           </div>
         </div>
       </section>
@@ -251,8 +250,8 @@ export default function FinanceDigitale() {
         <div className="w">
           <div className="footer-grid">
             <a href="https://www.escen.university" aria-label="Site officiel de l’ESCEN">
-              <img className="footer-logo" src={basePath + "/logo-escen-blanc.png"}
-                width="3107" height="674" alt="ESCEN – École Supérieure de Commerce et d’Économie Numérique" />
+              <img className="footer-logo" src={basePath + "/escen-executive-education.png"}
+                width="3704" height="1436" alt="ESCEN Executive Education" />
             </a>
             <div>
               <h2>Campus de Lomé</h2>
